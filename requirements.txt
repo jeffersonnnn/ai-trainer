@@ -1,0 +1,5 @@
+# Dependencies for ai-trainer project
+python>=3.8
+scikit-learn
+numpy
+pandas
