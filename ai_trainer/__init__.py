@@ -1,3 +1,1 @@
-# ai_trainer package
-
-# Import submodules here
+# Initialize the ai_trainer package
