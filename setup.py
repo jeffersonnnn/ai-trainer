@@ -4,9 +4,7 @@ setup(
     name='ai-trainer',
     version='1.0.0',
     packages=find_packages(),
-    install_requires=[
-        'numpy==1.22.3',
-        'scikit-learn==1.0.2',
-        'pandas==1.4.2'
-    ]
+    install_requires=[],
+    author='Your Name',
+    author_email='your@email.com'
 )
