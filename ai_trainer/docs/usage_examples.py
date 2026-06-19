@@ -1,24 +1,18 @@
-from ai_trainer.model_selection import ModelSelector
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
+from ai_trainer.model_selection import ModelSelection
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+import numpy as np
 
-# Load the iris dataset
-iris = load_iris()
-X = iris.data
-y = iris.target
-
-# Split the dataset into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# Initialize the model selector
-selector = ModelSelector()
-
-# Select a model
-model = selector.select_model('classification')
-
-# Train the model
-model.fit(X_train, y_train)
-
-# Evaluate the model
-accuracy = model.score(X_test, y_test)
-print(f'Model accuracy: {accuracy:.2f}')
+# Example usage of ModelSelection class
+if __name__ == '__main__':
+    models = [RandomForestClassifier, LogisticRegression]
+    hyperparams = {
+        RandomForestClassifier: [{'n_estimators': 100}, {'n_estimators': 200}],
+        LogisticRegression: [{'C': 1}, {'C': 10}]
+    }
+    X = np.random.rand(100, 10)
+    y = np.random.randint(0, 2, 100)
+    selector = ModelSelection(models, hyperparams)
+    best_model, best_hyperparam = selector.select_model(X, y)
+    print(f'Best model: {best_model.__name__}')
+    print(f'Best hyperparameters: {best_hyperparam}' )
